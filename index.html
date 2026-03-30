@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Philonet Concept</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+</head>
+<body>
+    <div class="mobile-container">
+        <!-- Desktop Sidebar -->
+        <aside class="desktop-sidebar">
+            <div class="sidebar-header">
+                <h2>Philonet</h2>
+            </div>
+            <nav class="sidebar-nav">
+                <div class="sidebar-item active" onclick="app.navTo('home')"><span class="material-icons-round mr-3">home</span> Thoughts</div>
+                <div class="sidebar-item" onclick="app.navTo('create')"><span class="material-icons-round mr-3">add_circle_outline</span> New Thought</div>
+                <div class="sidebar-item" onclick="app.navTo('spaces')"><span class="material-icons-round mr-3">dashboard</span> Spaces</div>
+                <div class="sidebar-item" onclick="app.navTo('notifications')"><span class="material-icons-round mr-3">notifications</span> Activity</div>
+                <div class="sidebar-item" onclick="app.navTo('profile')"><span class="material-icons-round mr-3">person</span> Profile</div>
+            </nav>
+        </aside>
+
+        <!-- 1. Home Screen -->
+        <div id="screen-home" class="screen active">
+            <header class="app-header">
+                <h1>Thoughts</h1>
+                <button class="icon-btn search-btn"><span class="material-icons-round">search</span></button>
+            </header>
+            <div class="content-scroll">
+                
+                <section class="section">
+                    <h2 class="section-title">Your Spaces</h2>
+                    <div class="horizontal-scroll">
+                        <div class="space-card">
+                            <span class="material-icons-round space-icon">person</span>
+                            <span class="space-name">Personal</span>
+                        </div>
+                        <div class="space-card">
+                            <span class="material-icons-round space-icon">group</span>
+                            <span class="space-name">Book Club</span>
+                        </div>
+                        <div class="space-card">
+                            <span class="material-icons-round space-icon">auto_awesome</span>
+                            <span class="space-name">Curated Tech</span>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="section">
+                    <h2 class="section-title">Active Thoughts</h2>
+                    <div class="thought-feed">
+                        <div class="thought-card" onclick="app.navTo('thought-view')">
+                            <div class="thought-text">The concept of time seems highly dependent on our daily routines.</div>
+                            <div class="thought-meta">
+                                <span class="tag">Philosophy</span>
+                                <span class="activity-indicator"></span>
+                            </div>
+                        </div>
+                        <div class="thought-card" onclick="app.navTo('thought-view')">
+                            <div class="thought-text">Is the distinction between artificial and natural intelligence meaningful long-term?</div>
+                            <div class="thought-meta">
+                                <span class="tag">Technology</span>
+                                <span class="activity-indicator active-dot"></span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="section">
+                    <h2 class="section-title">Suggested for You</h2>
+                    <div class="thought-feed">
+                        <div class="thought-card" onclick="app.navTo('thought-view')">
+                            <div class="thought-text">Minimalism vs Essentialism in modern digital product design.</div>
+                            <div class="thought-meta">
+                                <span class="tag">Design</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+
+        <!-- 2. Create Thought Screen -->
+        <div id="screen-create" class="screen">
+            <header class="app-header">
+                <button class="icon-btn" onclick="app.navTo('home')"><span class="material-icons-round">close</span></button>
+                <button class="text-btn primary" onclick="app.navTo('home')">Save Draft</button>
+            </header>
+            <div class="content-scroll p-4">
+                <textarea class="thought-input main-input" placeholder="What are you thinking?"></textarea>
+                
+                <div class="prompts-container">
+                    <div class="prompt-chip" onclick="app.insertPrompt('Why do you think this? ')">Why do you think this?</div>
+                    <div class="prompt-chip" onclick="app.insertPrompt('What if the opposite is true? ')">What if the opposite is true?</div>
+                </div>
+
+                <div class="attachment-options">
+                    <button class="icon-text-btn"><span class="material-icons-round">link</span> Add Reference</button>
+                    <button class="icon-text-btn"><span class="material-icons-round">play_circle_outline</span> Add Video</button>
+                    <button class="icon-text-btn"><span class="material-icons-round">sticky_note_2</span> Add Note</button>
+                </div>
+
+                <div class="sharing-options-card">
+                    <h3>Share with</h3>
+                    <label class="radio-option">
+                        <input type="radio" name="share" value="private" checked>
+                        <span class="radio-custom"></span>
+                        <div class="radio-label">
+                            <span class="label-title">Private</span>
+                            <span class="label-desc">Only you can see this</span>
+                        </div>
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="share" value="group">
+                        <span class="radio-custom"></span>
+                        <div class="radio-label">
+                            <span class="label-title">Group</span>
+                            <span class="label-desc">Share with Book Club</span>
+                        </div>
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="share" value="space">
+                        <span class="radio-custom"></span>
+                        <div class="radio-label">
+                            <span class="label-title">Space</span>
+                            <span class="label-desc">Curated spaces</span>
+                        </div>
+                    </label>
+                </div>
+            </div>
+            <div class="action-footer">
+                <button class="primary-btn-full" onclick="app.navTo('home')">Log Thought</button>
+            </div>
+        </div>
+
+        <!-- 3. Thought View Screen (Tree-like Layout) -->
+        <div id="screen-thought-view" class="screen bg-tint">
+            <header class="app-header bg-transparent">
+                <button class="icon-btn" onclick="app.navTo('home')"><span class="material-icons-round">arrow_back</span></button>
+                <div class="space-badge">Philosophy Group</div>
+                <button class="icon-btn"><span class="material-icons-round">more_horiz</span></button>
+            </header>
+            <div class="content-scroll">
+                
+                <div class="main-thought-hero">
+                    <p class="hero-text">"The concept of time seems highly dependent on our daily routines. If we remove routines, time feels elastic."</p>
+                    <div class="hero-meta">
+                        <span class="author">You</span>
+                        <span class="date">Oct 12</span>
+                    </div>
+
+                    <div class="reference-box">
+                        <span class="material-icons-round ref-icon">article</span>
+                        <div class="ref-details">
+                            <span class="ref-title">The Psychology of Time</span>
+                            <span class="ref-source">article.com</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tree-container">
+                    <div class="tree-line"></div>
+                    
+                    <!-- Branch 1 -->
+                    <div class="tree-node">
+                        <div class="node-connector"></div>
+                        <div class="node-type expand"><span class="material-icons-round">add</span> Expand</div>
+                        <div class="node-content">
+                            <p>It's essentially how our memory encodes events. Fewer anchors mean fewer markers for time passing.</p>
+                            <span class="node-author">Elena</span>
+                        </div>
+                    </div>
+
+                    <!-- Branch 2 -->
+                    <div class="tree-node">
+                        <div class="node-connector"></div>
+                        <div class="node-type challenge"><span class="material-icons-round">bolt</span> Challenge</div>
+                        <div class="node-content">
+                            <p>But what about biological rhythms? Circadian rhythms keep time even without external routine.</p>
+                            <span class="node-author">Marcus</span>
+                        </div>
+                        
+                        <!-- Sub-branch -->
+                        <div class="tree-sub-nodes">
+                            <div class="tree-sub-line"></div>
+                            <div class="tree-node sub">
+                                <div class="node-connector"></div>
+                                <div class="node-type reference"><span class="material-icons-round">menu_book</span> Reference Added</div>
+                                <div class="node-content outline">
+                                    <p>Circadian isolation experiments show a drift, but the cycle persists.</p>
+                                    <a href="#" class="inline-link">Siffre's Cave Experiment (1962)</a>
+                                    <span class="node-author">You</span>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                    
+                    <!-- Reply Actions -->
+                    <div class="tree-actions">
+                        <button class="tree-btn"><span class="material-icons-round">add</span> Expand</button>
+                        <button class="tree-btn"><span class="material-icons-round">bolt</span> Challenge</button>
+                        <button class="tree-btn"><span class="material-icons-round">link</span> Reference</button>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. Spaces Screen -->
+        <div id="screen-spaces" class="screen">
+            <header class="app-header">
+                <h1>Spaces</h1>
+                <button class="icon-btn"><span class="material-icons-round">add</span></button>
+            </header>
+            <div class="content-scroll p-4">
+                <div class="space-group">
+                    <h3 class="space-group-title">Personal</h3>
+                    <div class="space-list-item">
+                        <div class="sl-icon bg-lavender"><span class="material-icons-round">person</span></div>
+                        <div class="sl-details">
+                            <span class="sl-name">My Journal</span>
+                            <span class="sl-meta">Private • 120 thoughts</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="space-group mt-6">
+                    <h3 class="space-group-title">Small Groups</h3>
+                    <div class="space-list-item">
+                        <div class="sl-icon bg-purple"><span class="material-icons-round">group</span></div>
+                        <div class="sl-details">
+                            <span class="sl-name">Book Club</span>
+                            <span class="sl-meta">4 members • Invite only</span>
+                        </div>
+                        <button class="icon-btn-small"><span class="material-icons-round">person_add</span></button>
+                    </div>
+                    <div class="space-list-item">
+                        <div class="sl-icon bg-purple"><span class="material-icons-round">group</span></div>
+                        <div class="sl-details">
+                            <span class="sl-name">Design Thinkers</span>
+                            <span class="sl-meta">6 members • Invite only</span>
+                        </div>
+                        <button class="icon-btn-small"><span class="material-icons-round">person_add</span></button>
+                    </div>
+                </div>
+
+                <div class="space-group mt-6">
+                    <h3 class="space-group-title">Curated</h3>
+                    <div class="space-list-item">
+                        <div class="sl-icon bg-grey"><span class="material-icons-round">auto_awesome</span></div>
+                        <div class="sl-details">
+                            <span class="sl-name">Philosophy Core</span>
+                            <span class="sl-meta">Curated • Read-only for you</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 5. Notifications Screen -->
+        <div id="screen-notifications" class="screen">
+            <header class="app-header border-bottom">
+                <h1>Activity</h1>
+                <button class="icon-btn"><span class="material-icons-round">filter_list</span></button>
+            </header>
+            <div class="content-scroll">
+                <div class="notification-item unread">
+                    <div class="notif-icon challenge-icon"><span class="material-icons-round">bolt</span></div>
+                    <div class="notif-content">
+                        <p><strong>Marcus</strong> challenged your idea in <em>Book Club</em>.</p>
+                        <span class="notif-time">2 hours ago</span>
+                    </div>
+                    <div class="unread-dot"></div>
+                </div>
+                
+                <div class="notification-item">
+                    <div class="notif-icon insight-icon"><span class="material-icons-round">lightbulb</span></div>
+                    <div class="notif-content">
+                        <p>New perspective added to <em>"The concept of time..."</em> by <strong>Elena</strong>.</p>
+                        <span class="notif-time">Yesterday</span>
+                    </div>
+                </div>
+
+                <div class="notification-item">
+                    <div class="notif-icon ref-icon"><span class="material-icons-round">menu_book</span></div>
+                    <div class="notif-content">
+                        <p><strong>Sarah</strong> added a reference to your thought.</p>
+                        <span class="notif-time">Oct 10</span>
+                    </div>
+                </div>
+                
+                <div class="settings-hint mt-6 p-4">
+                    <p class="text-secondary text-sm text-center">You're receiving minimal notifications to protect your focus. <a href="#" class="text-primary">Adjust settings</a>.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 6. Profile Screen -->
+        <div id="screen-profile" class="screen">
+            <header class="app-header border-bottom">
+                <h1>Profile</h1>
+                <button class="icon-btn"><span class="material-icons-round">settings</span></button>
+            </header>
+            <div class="content-scroll p-4">
+                <div class="profile-header">
+                    <div class="avatar">
+                        <span class="material-icons-round profile-pic-icon">face</span>
+                    </div>
+                    <h2 class="profile-name">Alex</h2>
+                    <div class="profile-mode-toggle">
+                        <span class="material-icons-round text-sm mr-1">visibility</span> Visible Mode
+                    </div>
+                </div>
+
+                <div class="profile-stats mt-6">
+                    <div class="stat-box">
+                        <span class="stat-num">42</span>
+                        <span class="stat-label">Thoughts Logged</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-num">15</span>
+                        <span class="stat-label">References Added</span>
+                    </div>
+                </div>
+
+                <section class="section mt-8">
+                    <h2 class="section-title">Topics you think about</h2>
+                    <div class="topics-cloud">
+                        <span class="topic-tag">Philosophy</span>
+                        <span class="topic-tag">Design Systems</span>
+                        <span class="topic-tag">Psychology</span>
+                        <span class="topic-tag">Time</span>
+                        <span class="topic-tag">Architecture</span>
+                    </div>
+                </section>
+                
+                <section class="section mt-6">
+                    <h2 class="section-title">Recent History</h2>
+                    <div class="history-list">
+                        <div class="history-item">
+                            <span class="material-icons-round text-secondary mr-3 text-sm">edit</span>
+                            <span class="history-text">Logged "The concept of time..."</span>
+                        </div>
+                        <div class="history-item">
+                            <span class="material-icons-round text-secondary mr-3 text-sm">bolt</span>
+                            <span class="history-text">Challenged a thought in Design Thinkers</span>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+
+        <!-- Bottom Navigation -->
+        <nav class="bottom-nav">
+            <div class="nav-item active" onclick="app.navTo('home')">
+                <span class="material-icons-round nav-icon">home</span>
+            </div>
+            <div class="nav-item" onclick="app.navTo('spaces')">
+                <span class="material-icons-round nav-icon">dashboard</span>
+            </div>
+            <div class="nav-fab" onclick="app.navTo('create')">
+                <span class="material-icons-round">add</span>
+            </div>
+            <div class="nav-item" onclick="app.navTo('notifications')">
+                <div class="icon-badge-wrapper">
+                    <span class="material-icons-round nav-icon">notifications</span>
+                    <span class="badge"></span>
+                </div>
+            </div>
+            <div class="nav-item" onclick="app.navTo('profile')">
+                <span class="material-icons-round nav-icon">person</span>
+            </div>
+        </nav>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
